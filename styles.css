@@ -1,0 +1,5 @@
+*, ::after, ::before {
+    margin: o;
+    padding: o;
+    box-sizing: border-box;
+}
