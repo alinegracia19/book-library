@@ -22,6 +22,7 @@ function displayBook (arr) {
     bookContainer.innerHTML = "";
    arr.forEach(book => {
     const div = document.createElement("div");
+    div.classList.add("book");
     const author = document.createElement("p");
     const title = document.createElement("p");
     const pages = document.createElement("p");
