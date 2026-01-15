@@ -4,21 +4,21 @@ const dialog = document.getElementById("dialog");
 const save = document.querySelector('input[type="submit"');
 const formElement = document.querySelector("form");
 
-
 const myLibrary = [];
 
-function Book (author, title, pages) {
+function Book (author, title, pages, read) {
     this.author = author;
     this.title = title;
     this.pages = pages;
+    this.read = read;
 }
 
-Book.prototype.read = function () {
-
+Book.prototype.toggleRead = function () {
+    this.read = !this.read;
 }
 
-function addBookToLibrary (author, title, pages) {
-    const obj = new Book(author, title, pages);
+function addBookToLibrary (author, title, pages, read) {
+    const obj = new Book(author, title, pages, read);
     obj.id = crypto.randomUUID();
     myLibrary.push(obj);
 }
@@ -36,6 +36,15 @@ function displayBook (arr) {
     title.textContent = `Title : ${book.title}`;
     pages.textContent = `Pages : ${book.pages}`;
     const removeBtn = document.createElement("button");
+    const readBtn = document.createElement("button");
+    readBtn.classList.add("status");
+    readBtn.textContent = book.read ? "Read ✅" : "Unread ❌";
+    
+        readBtn.addEventListener("click", () => {
+            book.toggleRead();
+            displayBook(myLibrary);
+        })
+
     removeBtn.textContent = "Remove";
     removeBtn.classList.add("remove");
 
@@ -47,14 +56,11 @@ function displayBook (arr) {
         displayBook(arr);
     })
 
-    div.append(author, title, pages, removeBtn);
+    div.append(author, title, pages, removeBtn, readBtn);
     bookContainer.appendChild(div);
    });
 }
 
-function removeBook(arr) {
-
-}
 
 addBtn.addEventListener("click", () => {
     dialog.showModal();
@@ -65,16 +71,19 @@ save.addEventListener("click", () => {
     let bookAuthor = "";
     let bookTitle = "";
     let bookPages = "";
+    let readBook = false;
     bookAuthor = document.getElementById("author").value;
     bookTitle = document.getElementById("title").value;
     bookPages = document.getElementById("pages").value;
+    readBook = document.getElementById("read").checked;
 
     if (bookAuthor !== "" || bookTitle !== "" || bookPages !== "") {
-        addBookToLibrary(bookAuthor, bookTitle, bookPages);
+        addBookToLibrary(bookAuthor, bookTitle, bookPages, readBook);
         displayBook(myLibrary);
     }
 
     bookAuthor = "";
     bookTitle = "";
     bookPages = "";
+    readBook = false;
 });
