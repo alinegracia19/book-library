@@ -3,3 +3,40 @@
     padding: o;
     box-sizing: border-box;
 }
+
+body {
+    background-color: #F5F2F2;
+}
+
+#title {
+    background-color: #5A7ACD;
+    display: flex;
+    color: white;
+    justify-content: center;
+    align-items: center;
+}
+
+#add-btn {
+    font-size: 2rem;
+    color: #F5F2F2;
+    margin: 1rem;
+    padding: 0 0.8rem;
+    background-color: #F16D34;
+    border: none;
+    border-radius: 50%;
+}
+
+#add-btn:hover {
+    background-color: #FEB05D;
+}
+
+#add-btn:active {
+    background-color: #FF6C0C;
+}
+
+#container {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    flex-wrap: wrap;
+}
