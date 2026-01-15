@@ -3,6 +3,7 @@ const addBtn = document.getElementById("add-btn");
 const dialog = document.getElementById("dialog");
 const save = document.querySelector('input[type="submit"');
 const formElement = document.querySelector("form");
+// const removeBtnEl = document.querySelectorAll(".remove");
 
 const myLibrary = [];
 
@@ -23,15 +24,32 @@ function displayBook (arr) {
    arr.forEach(book => {
     const div = document.createElement("div");
     div.classList.add("book");
+    div.setAttribute("id", book.id);
     const author = document.createElement("p");
     const title = document.createElement("p");
     const pages = document.createElement("p");
     author.textContent = `Author : ${book.author}`;
     title.textContent = `Title : ${book.title}`;
     pages.textContent = `Pages : ${book.pages}`;
-    div.append(author, title, pages);
+    const removeBtn = document.createElement("button");
+    removeBtn.textContent = "Remove";
+    removeBtn.classList.add("remove");
+
+    removeBtn.addEventListener("click", (e) => {
+        const index = myLibrary.findIndex(e => e.id === book.id);
+        if (index !== -1) {
+            myLibrary.splice(index, 1);
+        }
+        displayBook(arr);
+    })
+
+    div.append(author, title, pages, removeBtn);
     bookContainer.appendChild(div);
    });
+}
+
+function removeBook(arr) {
+
 }
 
 addBtn.addEventListener("click", () => {
