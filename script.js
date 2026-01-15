@@ -1,4 +1,6 @@
 const bookContainer = document.getElementById("container");
+const addBtn = document.getElementById("add-btn");
+const dialog = document.getElementById("dialog");
 
 const myLibrary = [];
 
@@ -28,6 +30,11 @@ function displayBook (arr) {
    });
 }
 
+addBtn.addEventListener("click", () => {
+    dialog.showModal();
+})
+
 addBookToLibrary ();
 displayBook(myLibrary);
 console.log(myLibrary);
+console.log(addBtn);
