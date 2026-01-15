@@ -3,7 +3,7 @@ const addBtn = document.getElementById("add-btn");
 const dialog = document.getElementById("dialog");
 const save = document.querySelector('input[type="submit"');
 const formElement = document.querySelector("form");
-// const removeBtnEl = document.querySelectorAll(".remove");
+
 
 const myLibrary = [];
 
@@ -11,6 +11,10 @@ function Book (author, title, pages) {
     this.author = author;
     this.title = title;
     this.pages = pages;
+}
+
+Book.prototype.read = function () {
+
 }
 
 function addBookToLibrary (author, title, pages) {
