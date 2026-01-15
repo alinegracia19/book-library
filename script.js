@@ -1,6 +1,8 @@
 const bookContainer = document.getElementById("container");
 const addBtn = document.getElementById("add-btn");
 const dialog = document.getElementById("dialog");
+const save = document.querySelector('input[type="submit"');
+const formElement = document.querySelector("form");
 
 const myLibrary = [];
 
@@ -10,13 +12,14 @@ function Book (author, title, pages) {
     this.pages = pages;
 }
 
-function addBookToLibrary () {
-    const obj = new Book("hsdhsh", "hbshfs", 746);
+function addBookToLibrary (author, title, pages) {
+    const obj = new Book(author, title, pages);
     obj.id = crypto.randomUUID();
     myLibrary.push(obj);
 }
 
 function displayBook (arr) {
+    bookContainer.innerHTML = "";
    arr.forEach(book => {
     const div = document.createElement("div");
     const author = document.createElement("p");
@@ -32,9 +35,23 @@ function displayBook (arr) {
 
 addBtn.addEventListener("click", () => {
     dialog.showModal();
+    formElement.reset();
 })
 
-addBookToLibrary ();
-displayBook(myLibrary);
-console.log(myLibrary);
-console.log(addBtn);
+save.addEventListener("click", () => {
+    let bookAuthor = "";
+    let bookTitle = "";
+    let bookPages = "";
+    bookAuthor = document.getElementById("author").value;
+    bookTitle = document.getElementById("title").value;
+    bookPages = document.getElementById("pages").value;
+
+    if (bookAuthor !== "" || bookTitle !== "" || bookPages !== "") {
+        addBookToLibrary(bookAuthor, bookTitle, bookPages);
+        displayBook(myLibrary);
+    }
+
+    bookAuthor = "";
+    bookTitle = "";
+    bookPages = "";
+});
