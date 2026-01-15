@@ -2,13 +2,14 @@
     margin: o;
     padding: o;
     box-sizing: border-box;
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
 }
 
 body {
     background-color: #F5F2F2;
 }
 
-#title {
+#library {
     background-color: #5A7ACD;
     display: flex;
     color: white;
@@ -20,7 +21,7 @@ body {
     font-size: 2rem;
     color: #F5F2F2;
     margin: 1rem;
-    padding: 0 0.8rem;
+    padding: 10px 20px;
     background-color: #F16D34;
     border: none;
     border-radius: 50%;
@@ -39,4 +40,58 @@ body {
     gap: 1rem;
     padding: 1rem;
     flex-wrap: wrap;
+}
+
+#dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+#dialog {
+    width: 400px;
+    border: none;
+    border-radius: 10px;
+    padding: 2rem;
+    background-color: #5A7ACD;
+}
+
+#form {
+    display: flex;
+    flex-direction: column;
+}
+
+.flex {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+form input {
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+    line-height: 1.7rem;
+    background-color: #F5F2F2;
+    padding: 0 10px;
+    border: 1px solid white;
+    border-radius: 10px;
+}
+
+form label {
+    font-size: 1.1rem;
+    color: #F5F2F2;
+    font-weight: bold;
+}
+
+input[type="submit"] {
+    display: block;
+    background-color: #FEB05D;
+    border: none;
+    margin: 1rem auto 0 auto;
+    padding: 5px 20px;
+    color: black;
+    font-family: inherit;
+    font-weight: bold;
+}
+
+input[type="submit"]:hover {
+    background-color: #FF6C0C;
 }
